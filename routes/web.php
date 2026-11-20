@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -22,7 +24,6 @@ Route::get('/profil/{nama}', function (string $nama) {
 
 Route::get('/kategori/{nama?}', function (?string $nama = 'semua') {
     return "Menampilkan kategori: {$nama}";
-    
 });
 
 Route::get('/kelas/{kode}/mahasiswa/{nim}', function (string $kode, string $nim) {
@@ -59,14 +60,29 @@ Route::get('/profil', [MahasiswaController::class, 'profil'])->name('mahasiswa.p
 Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])->name('mahasiswa.daftar');
 Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])->name('mahasiswa.detail');
 
+// ===== Pertemuan 5 dan 6: Jurusan =====
+Route::get('/jurusan', [JurusanController::class, 'index'])
+    ->name('jurusan.index');
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
+    ->name('jurusan.create');
+Route::post('/jurusan', [JurusanController::class, 'store'])
+    ->name('jurusan.store');
+Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
+    ->name('jurusan.show');
+
+// ===== Tugas: Mata Kuliah =====
+Route::get('/matakuliah', [MatakuliahController::class, 'index'])
+    ->name('matakuliah.index');
+Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])
+    ->name('matakuliah.create');
+Route::post('/matakuliah', [MatakuliahController::class, 'store'])
+    ->name('matakuliah.store');
+Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
+    ->name('matakuliah.show');
+
 // ===== 3.6 Redirect dan Fallback (paling bawah) =====
 Route::redirect('/beranda', '/');
 
 Route::fallback(function () {
     return response('Halaman tidak ditemukan (kustom).', 404);
 });
-
-//Route::get('/products', [ProductController::class, 'index']);
-//Route:: get('/products/{id}', function ($id) {
-   // return 'Produk #'. $id;
-//});
