@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BukuController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MatakuliahController;
@@ -60,7 +61,7 @@ Route::get('/profil', [MahasiswaController::class, 'profil'])->name('mahasiswa.p
 Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])->name('mahasiswa.daftar');
 Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])->name('mahasiswa.detail');
 
-// ===== Pertemuan 5 dan 6: Jurusan =====
+// ===== Pertemuan 5, 6, dan 7: Jurusan =====
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
 Route::get('/jurusan/create', [JurusanController::class, 'create'])
@@ -69,6 +70,12 @@ Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
     ->name('jurusan.show');
+
+// Pertemuan 7: Update
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
 
 // ===== Tugas: Mata Kuliah =====
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
@@ -79,6 +86,14 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
     ->name('matakuliah.store');
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+
+// ===== Buku =====
+Route::get('/buku', [BukuController::class, 'index'])
+    ->name('buku.index');
+Route::get('/buku/create', [BukuController::class, 'create'])
+    ->name('buku.create');
+Route::post('/buku', [BukuController::class, 'store'])
+    ->name('buku.store');
 
 // ===== 3.6 Redirect dan Fallback (paling bawah) =====
 Route::redirect('/beranda', '/');
