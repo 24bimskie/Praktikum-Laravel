@@ -2,44 +2,51 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Data Mata Kuliah</title>
+    <title>Daftar Jurusan</title>
 </head>
 <body>
-    <h1>Data Mata Kuliah</h1>
+    <h1>Data Jurusan</h1>
 
     @if (session('success'))
-        <p style="color:green">{{ session('success') }}</p>
+        <p>{{ session('success') }}</p>
     @endif
 
-    <a href="{{ route('matakuliah.create') }}">Tambah Mata Kuliah</a>
+    <a href="{{ route('jurusan.create') }}">Tambah Jurusan</a>
 
     <table border="1" cellpadding="8" cellspacing="0">
         <thead>
             <tr>
-                <th>Nomor</th>
-                <th>Kode Mata Kuliah</th>
-                <th>Nama Mata Kuliah</th>
-                <th>SKS</th>
+                <th>No</th>
+                <th>Kode Jurusan</th>
+                <th>Nama Jurusan</th>
+                <th>Jenjang</th>
+                <th>Akreditasi</th>
+                <th>Keterangan</th>
                 <th>Aksi</th>
             </tr>
         </thead>
         <tbody>
-            @forelse ($matakuliahs as $mk)
+            @forelse ($jurusans as $jurusan)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td>{{ $mk->kode_matakuliah }}</td>
-                    <td>{{ $mk->nama_matakuliah }}</td>
-                    <td>{{ $mk->sks }}</td>
+                    <td>{{ $jurusan->kode }}</td>
+                    <td>{{ $jurusan->nama }}</td>
+                    <td>{{ $jurusan->jenjang }}</td>
+                    <td>{{ $jurusan->akreditasi }}</td>
+                    <td>{{ $jurusan->keterangan }}</td>
                     <td>
-                        <a href="{{ route('matakuliah.show', $mk->id) }}">Detail</a>
+                        <a href="{{ route('jurusan.show', $jurusan->id) }}">Detail</a>
+                        <a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">Belum ada data mata kuliah.</td>
+                    <td colspan="7">Belum ada data jurusan.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+    <p>Jumlah data jurusan: {{ $jurusans->count() }}</p>
 </body>
 </html>

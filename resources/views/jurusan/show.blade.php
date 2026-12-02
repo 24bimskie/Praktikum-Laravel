@@ -2,34 +2,35 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Detail Mata Kuliah</title>
+    <title>Detail Jurusan</title>
 </head>
 <body>
-    <h1>Detail Mata Kuliah</h1>
+    <h1>Detail Jurusan</h1>
 
     <table border="1" cellpadding="8" cellspacing="0">
         <tr>
-            <th>Kode Mata Kuliah</th>
-            <td>{{ $matakuliah->kode_matakuliah }}</td>
+            <th>Kode Jurusan</th>
+            <td>{{ $jurusan->kode }}</td>
         </tr>
         <tr>
-            <th>Nama Mata Kuliah</th>
-            <td>{{ $matakuliah->nama_matakuliah }}</td>
+            <th>Nama Jurusan</th>
+            <td>{{ $jurusan->nama }}</td>
         </tr>
         <tr>
-            <th>Jumlah SKS</th>
-            <td>{{ $matakuliah->sks }}</td>
+            <th>Jenjang</th>
+            <td>{{ $jurusan->jenjang }}</td>
         </tr>
         <tr>
-            <th>Tanggal Dibuat</th>
-            <td>{{ $matakuliah->created_at->format('d-m-Y H:i:s') }}</td>
+            <th>Akreditasi</th>
+            <td>{{ $jurusan->akreditasi }}</td>
         </tr>
         <tr>
-            <th>Tanggal Diperbarui</th>
-            <td>{{ $matakuliah->updated_at->format('d-m-Y H:i:s') }}</td>
+            <th>Keterangan</th>
+            <td>{{ $jurusan->keterangan }}</td>
         </tr>
     </table>
 
-    <p><a href="{{ route('matakuliah.index') }}">&laquo; Kembali ke daftar</a></p>
+    <br>
+    <a href="{{ route('jurusan.index') }}">Kembali</a>
 </body>
 </html>

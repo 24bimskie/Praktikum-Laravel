@@ -9,7 +9,7 @@ class JurusanController extends Controller
 {
     public function index()
     {
-        $jurusans = Jurusan::orderBy('nama')->get();
+        $jurusans = Jurusan::orderBy('id')->get();
         return view('jurusan.index', compact('jurusans'));
     }
 
@@ -20,17 +20,15 @@ class JurusanController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
             'kode'       => 'required|string|max:5|unique:jurusans,kode',
             'nama'       => 'required|string|max:100',
-            'akreditasi' => 'required|string|max:3',
+            'jenjang'    => 'required|in:S1,S2,S3',
+            'akreditasi' => 'required|in:Unggul,Terakreditasi',
+            'keterangan' => 'nullable|string',
         ]);
 
-        Jurusan::create([
-            'kode'       => $request->kode,
-            'nama'       => $request->nama,
-            'akreditasi' => $request->akreditasi,
-        ]);
+        Jurusan::create($data);
 
         return redirect()->route('jurusan.index')
             ->with('success', 'Data jurusan berhasil ditambahkan.');
@@ -40,5 +38,29 @@ class JurusanController extends Controller
     {
         $jurusan = Jurusan::findOrFail($id);
         return view('jurusan.show', compact('jurusan'));
+    }
+
+    public function edit(string $id)
+    {
+        $jurusan = Jurusan::findOrFail($id);
+        return view('jurusan.edit', compact('jurusan'));
+    }
+
+    public function update(Request $request, string $id)
+    {
+        $jurusan = Jurusan::findOrFail($id);
+
+        $data = $request->validate([
+            'kode'       => 'required|string|max:5|unique:jurusans,kode,' . $id,
+            'nama'       => 'required|string|max:100',
+            'jenjang'    => 'required|in:S1,S2,S3',
+            'akreditasi' => 'required|in:Unggul,Terakreditasi',
+            'keterangan' => 'nullable|string',
+        ]);
+
+        $jurusan->update($data);
+
+        return redirect()->route('jurusan.index')
+            ->with('success', 'Data jurusan berhasil diubah.');
     }
 }
