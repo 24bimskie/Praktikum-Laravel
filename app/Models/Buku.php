@@ -13,4 +13,9 @@ class Buku extends Model
         'judul_buku',
         'kategori',
     ];
+
+    public function peminjaman()
+    {
+        return $this->hasMany(Peminjaman::class);
+    }
 }

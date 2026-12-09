@@ -4,6 +4,7 @@ use App\Http\Controllers\BukuController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
@@ -94,6 +95,15 @@ Route::get('/buku/create', [BukuController::class, 'create'])
     ->name('buku.create');
 Route::post('/buku', [BukuController::class, 'store'])
     ->name('buku.store');
+
+// ===== Pertemuan IX: Join Eloquent =====
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
 
 // ===== 3.6 Redirect dan Fallback (paling bawah) =====
 Route::redirect('/beranda', '/');
