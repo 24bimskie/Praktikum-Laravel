@@ -1,4 +1,3 @@
-<!-- resources/views/join/aktif.blade.php -->
 @extends('layouts.app')
 @section('judul', 'Anggota yang Pernah Meminjam (has)')
 @section('isi')
